@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.1.dtd">
+<suite name="Swag Labs smoke" data-provider-thread-count="1">
+  <listeners>
+    <listener class-name="listeners.FailureListener"/>
+  </listeners>
+  <test name="Storefront">
+    <groups><run><include name="smoke"/></run></groups>
+    <classes>
+      <class name="tests.LoginTest"/>
+      <class name="tests.ProductsTest"/>
+      <class name="tests.CartTest"/>
+      <class name="tests.CheckoutTest"/>
+    </classes>
+  </test>
+</suite>
