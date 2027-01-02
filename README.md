@@ -129,6 +129,93 @@ JUnit reports determine the test-related build status.
 Allure reports are published through a post-always block
 when test results are available.
 
+## Jenkins Execution Results and Evidence
+
+All three TestNG suites were executed through the Jenkins pipeline.
+
+| Build | Suite | Total | Passed | Failed | Errors | Skipped | Jenkins Status |
+|---|---|---:|---:|---:|---:|---:|---|
+| #1 | Full | 17 | 16 | 1 | 0 | 0 | UNSTABLE |
+| #2 | Smoke | 3 | 3 | 0 | 0 | 0 | SUCCESS |
+| #3 | Parallel | 17 | 16 | 1 | 0 | 0 | UNSTABLE |
+
+The Full and Parallel suites detected the known product image defect
+affecting problem_user. The Smoke suite passed all tests.
+
+Allure reports were successfully generated and published for all
+three builds, including the unstable builds.
+
+### Jenkins Performance Comparison
+
+| Execution Type | TestNG Duration |
+|---|---:|
+| Full Suite | 67.10 seconds |
+| Parallel Suite | 28.78 seconds |
+| Time Saved | 38.32 seconds |
+| Execution Time Reduction | 57.11% |
+| Speedup | 2.33x |
+
+The Parallel suite achieved the same test results in less time.
+These measurements represent TestNG execution duration from the
+recorded Jenkins runs, not the total pipeline duration.
+
+### Jenkins Build History
+
+The Jenkins dashboard displays all three completed builds,
+test result trends, Allure history, and published report artifacts.
+
+![Jenkins Build History](docs/jenkins-build-history.png)
+
+### Full Suite - Allure Report
+
+- Total: 17 tests
+- Passed: 16
+- Failed: 1
+- Pass rate displayed by Allure: 94.11%
+- Jenkins status: UNSTABLE
+
+![Full Suite Allure Report](docs/allure-full-suite-overview.png)
+
+### Smoke Suite - Allure Report
+
+- Total: 3 tests
+- Passed: 3
+- Failed: 0
+- Pass rate: 100%
+- Jenkins status: SUCCESS
+
+![Smoke Suite Allure Report](docs/allure-smoke-suite-overview.png)
+
+### Parallel Suite - Allure Report
+
+- Total: 17 tests
+- Passed: 16
+- Failed: 1
+- Pass rate displayed by Allure: 94.11%
+- Jenkins status: UNSTABLE
+
+![Parallel Suite Allure Report](docs/allure-parallel-suite-overview.png)
+
+### Failed Test Details
+
+The ProductsTest.productImages test detected that all six products
+displayed the same image source when logged in as problem_user.
+
+Allure recorded the failed assertion, test parameters, execution
+steps, and screenshot attachment.
+
+![Allure Failure Details](docs/allure-failure-details.png)
+
+### Automatic Screenshot on Failure
+
+The automation framework automatically captures a browser screenshot
+when a test fails and attaches it to the Allure report.
+
+The following screenshot provides visual evidence of the known
+product image defect.
+
+![Automatic Failure Screenshot](docs/allure-failure-evidence.png)
+
 ## Answers
 
 ### 1. Report the problem_user image defect
